@@ -1,27 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Script Test</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DexKor Widget Local Test (Shadow DOM + Hidden Launcher)</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 40px;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .card {
+      max-width: 560px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+    h1 {
+      font-size: 18px;
+      margin: 0 0 8px;
+    }
+    p {
+      font-size: 14px;
+      color: #475569;
+      margin: 0 0 20px;
+      line-height: 1.5;
+    }
+    button {
+      background: #4f46e5;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #4338ca;
+    }
+  </style>
 </head>
-
 <body>
+  <div class="card">
+    <h1>DexKor Widget Test (Hidden Launcher + Shadow DOM)</h1>
+    <p>
+      This page embeds <code>widget.js</code> inside a Shadow DOM with
+      <code>launcherMode: "hide"</code>. Click the button below to open the
+      widget just like the product URL trigger.
+    </p>
+    <button id="open-widget-btn" type="button">Open Support / Ticket Widget</button>
+  </div>
 
-  <h1>Script Test</h1>
+  <!-- Local build (run `npm run build` in chat-widget first): -->
+  <script src="./build/static/js/v1/widget.js"></script>
+  <!-- Or test against deployed bundle:
+  <script src="https://chat-widget-snowy.vercel.app/static/js/v1/widget.js"></script>
+  -->
 
-<!-- Add DexKor Widget JS -->
-      <script src="https://chat-widget-snowy.vercel.app/static/js/v1/widget.js"></script>
-      <!-- Initialize the DexKor widget -->
-      <script>
-        window.initChatWidget({
-          hostUrl: window.location.origin, // Capture and send the host URL
-          uniquePartnerId: '66f3bb71351367d757b6550b' ,// Partner ID from the setup
-         email:"ravindra.kumar@dexkor.com"
-        });
-      </script>
+  <script>
+    window.initChatWidget({
+      hostUrl: window.location.origin,
+      uniquePartnerId: "6a1eae636c6520e0074958ec",
+      customerCode: "",
+      email: "",
+      name: "",
+      phone: "",
+      launcherMode: "hide"
+    });
 
-  <!-- <script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="ee62ce17-923c-4c60-8a9b-3023874f6a37";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script> -->
-
+    document.getElementById("open-widget-btn").addEventListener("click", function () {
+      window.dispatchEvent(new Event("dexkor:open-chat"));
+    });
+  </script>
 </body>
 </html>
